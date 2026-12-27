@@ -1,0 +1,204 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barbearia Exemplo · Bragança Paulista (demo)</title>
+<meta name="description" content="Corte na régua, sem fila e sem complicação. Agende pelo WhatsApp em segundos.">
+<meta name="theme-color" content="#0e0c0a">
+<meta property="og:title" content="Barbearia Exemplo (demo)"><meta property="og:description" content="Agende seu corte pelo WhatsApp, a qualquer hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0c0a;--bg2:#16130f;--card:#1c1813;--linha:#ffffff14;--txt:#f4ede2;--sub:#b9ad9c;--ouro:#d6a85c;--ouro2:#f0c987;--verde:#25d366;--verde2:#1ebe5b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,100%);margin:0 auto;padding:0 20px}
+.demo-bar{background:repeating-linear-gradient(135deg,#b3261e 0 14px,#f4ede2 14px 28px,#1f4fa3 28px 42px,#f4ede2 42px 56px);height:5px}
+header.top{position:sticky;top:0;z-index:20;background:#0e0c0acc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.marca{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:800;font-size:19px;letter-spacing:.2px}
+.marca svg{color:var(--ouro)}
+.pill{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro2);border:1px solid #d6a85c55;border-radius:99px;padding:3px 8px}
+.top-cta{display:none}
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.04);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0e0c0a33 0%,#0e0c0a55 35%,#0e0c0aee 78%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:42px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--ouro2);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--ouro)}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(40px,11vw,76px);line-height:1.02;letter-spacing:-.02em;max-width:12ch}
+h1 em{font-style:normal;color:var(--ouro2)}
+.hero p.lead{color:#e8dfd1;font-size:17px;max-width:38ch;margin:16px 0 26px}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--verde);color:#062b14;font-weight:700;font-size:17px;padding:17px 26px;border-radius:16px;box-shadow:0 10px 30px #25d36640,inset 0 -2px 0 #0000001f;transition:transform .15s,background .15s;width:100%;max-width:420px}
+.btn-wa:hover{background:var(--verde2);transform:translateY(-1px)}
+.btn-wa:active{transform:scale(.98)}
+.sub-cta{display:block;margin-top:12px;color:var(--sub);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.badge{font-size:13px;color:#eadfce;background:#ffffff10;border:1px solid #ffffff1a;border-radius:99px;padding:7px 12px;backdrop-filter:blur(6px)}
+section{padding:64px 0}
+.titulo{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,7vw,44px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px}
+.subt{color:var(--sub);max-width:52ch;margin-bottom:28px}
+.passos{display:grid;gap:14px}
+.passo{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--linha);border-radius:20px;padding:18px}
+.num{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;color:#1a1408;background:linear-gradient(135deg,var(--ouro2),var(--ouro))}
+.passo h3{font-size:16px;margin-bottom:2px}.passo p{color:var(--sub);font-size:14.5px}
+.chat{margin-top:22px;background:#0b141a;border:1px solid var(--linha);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;max-width:460px}
+.bolha{max-width:84%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4}
+.bolha.cli{align-self:flex-end;background:#005c4b;border-bottom-right-radius:4px}
+.bolha.ag{align-self:flex-start;background:#202c33;border-bottom-left-radius:4px}
+.bolha small{display:block;color:#ffffff80;font-size:11px;margin-top:2px;text-align:right}
+.servs{display:grid;gap:14px}
+.serv{position:relative;background:linear-gradient(180deg,#201b15,var(--card));border:1px solid var(--linha);border-radius:22px;padding:20px}
+.serv.destaque{border-color:#d6a85c66;box-shadow:0 0 0 1px #d6a85c22,0 20px 40px #00000040}
+.selo{position:absolute;top:-11px;left:18px;background:var(--ouro);color:#1a1408;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 10px}
+.serv-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.serv h3{font-family:Fraunces,serif;font-size:22px;font-weight:600}
+.preco{font-family:Fraunces,serif;font-size:24px;color:var(--ouro2);white-space:nowrap}
+.serv p{color:var(--sub);font-size:14.5px;margin:6px 0 14px}
+.serv-rod{display:flex;justify-content:space-between;align-items:center}
+.dur{font-size:13px;color:#d8ccb9;background:#ffffff0d;border-radius:99px;padding:5px 10px}
+.mini{font-weight:600;font-size:14px;color:var(--verde)}
+.barbs{display:grid;gap:14px}
+.barb{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:18px}
+.avatar{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:28px;color:#1a1408}
+.a0{background:linear-gradient(135deg,#f0c987,#b9813a)}.a1{background:linear-gradient(135deg,#e7d7c1,#8d7a62)}.a2{background:linear-gradient(135deg,#d39a8a,#8a4b3b)}
+.barb h3{font-family:Fraunces,serif;font-size:21px;font-weight:600}.barb p{color:var(--sub);font-size:14.5px}
+.info{display:grid;gap:14px}
+.box{background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:20px}
+.box h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro2);margin-bottom:12px}
+.dias{list-style:none}
+.dias li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #ffffff14;font-size:15px}
+.dias li:last-child{border:0}
+.dias li.fechado{color:#857a6c}
+.almoco{margin-top:10px;font-size:13px;color:var(--sub)}
+.box p{font-size:15px}.box .nota{color:#857a6c;font-size:12.5px;margin-top:6px}
+.regras{padding-left:18px;color:#ddd2c2;font-size:14.5px;display:grid;gap:6px}
+.final{text-align:center;background:radial-gradient(120% 120% at 50% 0%,#2a2118 0%,var(--bg) 70%);border-top:1px solid var(--linha)}
+.final .btn-wa{margin:22px auto 0}
+footer{padding:26px 0 110px;color:#857a6c;font-size:13px;text-align:center;border-top:1px solid var(--linha)}
+footer b{color:#b9ad9c}
+.flutua{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;max-width:none;width:auto;box-shadow:0 12px 36px #000000a0;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .25s,transform .25s}
+.flutua.on{opacity:1;transform:none;pointer-events:auto}
+@media(min-width:760px){
+  .top-cta{display:inline-flex;align-items:center;gap:8px;background:var(--verde);color:#062b14;font-weight:700;font-size:14px;padding:9px 14px;border-radius:12px}
+  .hero{min-height:80vh}.hero .wrap{padding-bottom:70px}
+  .btn-wa{width:auto}
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .servs{grid-template-columns:repeat(2,1fr)}
+  .barbs{grid-template-columns:repeat(2,1fr)}
+  .info{grid-template-columns:repeat(3,1fr)}
+  .flutua{display:none}
+  footer{padding-bottom:30px}
+}
+@media(min-width:1000px){.servs{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="demo-bar" aria-hidden="true"></div>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><svg viewBox="0 0 48 48" aria-hidden="true" width="30" height="30"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="36" r="6"/><circle cx="12" cy="12" r="6"/><path d="M17 15.5 42 34M17 32.5 42 14"/></g></svg><span>Barbearia Exemplo</span><span class="pill">demo</span></a>
+  <a class="top-cta" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo."><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>Agendar</a>
+</div></header>
+<main>
+<section class="hero" style="padding:0">
+  <img src="hero.jpg" alt="Interior de barbearia com cadeiras de couro e luz quente" fetchpriority="high">
+  <div class="wrap">
+    <span class="kicker">Bragança Paulista - SP</span>
+    <h1>Corte na <em>régua</em>, sem fila.</h1>
+    <p class="lead">Agende pelo WhatsApp em segundos, a qualquer hora — até de madrugada. Nosso atendente responde na hora, mostra os horários livres e já deixa tudo marcado.</p>
+    <a class="btn-wa" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo."><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>Agendar pelo WhatsApp</a>
+    <a class="sub-cta" href="#servicos">Ver serviços e preços ↓</a>
+    <div class="badges"><span class="badge">💬 Atende 24h no WhatsApp</span><span class="badge">🗓 Ter–Sáb · 9h–20h</span><span class="badge">⚡ Pix na hora</span></div>
+  </div>
+</section>
+
+<section id="como"><div class="wrap">
+  <h2 class="titulo">Marcar é assim de fácil</h2>
+  <p class="subt">Sem app, sem cadastro, sem ficar esperando alguém responder.</p>
+  <div class="passos">
+    <div class="passo"><span class="num">1</span><div><h3>Chama no WhatsApp</h3><p>Escreve ou manda um áudio: “tem horário sábado de manhã?”</p></div></div>
+    <div class="passo"><span class="num">2</span><div><h3>Escolhe o horário</h3><p>O atendente mostra só horários livres de verdade, com o barbeiro.</p></div></div>
+    <div class="passo"><span class="num">3</span><div><h3>Pronto, tá marcado</h3><p>Confirmou, tá na agenda. Precisa mudar? Remarca ou cancela pelo mesmo chat.</p></div></div>
+  </div>
+  <div class="chat" aria-label="Exemplo de conversa">
+    <div class="bolha cli">Tem horário sábado de manhã pra corte?<small>23:41</small></div>
+    <div class="bolha ag">Tenho sim! 1) sáb às 9h com o Rafa · 2) sáb às 10h30 com o Léo · 3) sáb às 11h com o Rafa. Qual fica melhor?<small>23:41</small></div>
+    <div class="bolha cli">A primeira 👊<small>23:42</small></div>
+    <div class="bolha ag">Agendado ✅ Corte com o Rafa, sábado às 9h. Pix na hora. Até lá!<small>23:42</small></div>
+  </div>
+</div></section>
+
+<section id="servicos" style="background:var(--bg2)"><div class="wrap">
+  <h2 class="titulo">Serviços e preços</h2>
+  <p class="subt">Preço fechado, sem surpresa. Toque em “Agendar” e o WhatsApp já abre com o serviço escolhido.</p>
+  <div class="servs">
+      <article class="serv">
+        
+        <div class="serv-top"><h3>Corte</h3><b class="preco">R$&nbsp;40</b></div>
+        <p>Máquina e tesoura, degradê, social ou do seu jeito. Inclui lavagem e finalização.</p>
+        <div class="serv-rod"><span class="dur">⏱ 30 min</span><a class="mini" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo.%20Servi%C3%A7o%3A%20Corte.">Agendar →</a></div>
+      </article>
+      <article class="serv">
+        
+        <div class="serv-top"><h3>Barba</h3><b class="preco">R$&nbsp;30</b></div>
+        <p>Barba desenhada com navalha, toalha quente e hidratação.</p>
+        <div class="serv-rod"><span class="dur">⏱ 20 min</span><a class="mini" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo.%20Servi%C3%A7o%3A%20Barba.">Agendar →</a></div>
+      </article>
+      <article class="serv destaque">
+        <span class="selo">Mais pedido</span>
+        <div class="serv-top"><h3>Corte + barba</h3><b class="preco">R$&nbsp;60</b></div>
+        <p>O combo completo: corte e barba no mesmo horário.</p>
+        <div class="serv-rod"><span class="dur">⏱ 50 min</span><a class="mini" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo.%20Servi%C3%A7o%3A%20Corte%20%2B%20barba.">Agendar →</a></div>
+      </article>
+      <article class="serv">
+        
+        <div class="serv-top"><h3>Sobrancelha</h3><b class="preco">R$&nbsp;15</b></div>
+        <p>Acabamento na navalha ou na pinça.</p>
+        <div class="serv-rod"><span class="dur">⏱ 10 min</span><a class="mini" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo.%20Servi%C3%A7o%3A%20Sobrancelha.">Agendar →</a></div>
+      </article>
+      <article class="serv">
+        
+        <div class="serv-top"><h3>Pigmentação</h3><b class="preco">R$&nbsp;50</b></div>
+        <p>Pigmentação de barba ou cabelo para disfarçar falhas.</p>
+        <div class="serv-rod"><span class="dur">⏱ 40 min</span><a class="mini" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo.%20Servi%C3%A7o%3A%20Pigmenta%C3%A7%C3%A3o.">Agendar →</a></div>
+      </article></div>
+</div></section>
+
+<section id="barbeiros"><div class="wrap">
+  <h2 class="titulo">Nossos barbeiros</h2>
+  <p class="subt">Tem preferência? É só falar o nome no WhatsApp.</p>
+  <div class="barbs">
+      <article class="barb">
+        <div class="avatar a0">R</div>
+        <div><h3>Rafa</h3><p>Degradê, navalhado e cortes modernos</p></div>
+      </article>
+      <article class="barb">
+        <div class="avatar a1">L</div>
+        <div><h3>Léo</h3><p>Barba, pigmentação e cortes clássicos</p></div>
+      </article></div>
+</div></section>
+
+<section id="info" style="background:var(--bg2)"><div class="wrap">
+  <h2 class="titulo">Horário e endereço</h2>
+  <div class="info">
+    <div class="box"><h3>Horário</h3><ul class="dias"><li class=""><span>Terça</span><span>9h – 20h</span></li><li class=""><span>Quarta</span><span>9h – 20h</span></li><li class=""><span>Quinta</span><span>9h – 20h</span></li><li class=""><span>Sexta</span><span>9h – 20h</span></li><li class=""><span>Sábado</span><span>9h – 20h</span></li><li class="fechado"><span>Domingo</span><span>Fechado</span></li><li class="fechado"><span>Segunda</span><span>Fechado</span></li></ul><p class="almoco">Almoço das 12h às 13h.</p></div>
+    <div class="box"><h3>Endereço</h3><p>Rua das Tesouras, 100 - Centro, Bragança Paulista - SP</p><p class="nota">Pertinho da praça central (fictício)</p><p class="nota">Endereço fictício (demonstração).</p></div>
+    <div class="box"><h3>Bom saber</h3><ul class="regras"><li>Tolerância de 10 minutos de atraso; depois disso o horário pode ser passado para outro cliente.</li><li>Cancelamento ou remarcação com pelo menos 2 horas de antecedência.</li><li>Sem descontos fora da tabela; promoções só o responsável decide.</li><li>Pix na hora, no fim do atendimento.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="titulo">Bora dar um trato no visual?</h2>
+  <p class="subt" style="margin:0 auto">Seu horário em menos de um minuto, direto no WhatsApp.</p>
+  <a class="btn-wa" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo."><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>Agendar pelo WhatsApp</a>
+</div></section>
+</main>
+<footer><div class="wrap"><b>Barbearia Exemplo (demo)</b> · Barbearia fictícia, criada só para demonstração.<br>Site + atendente de IA no WhatsApp · demonstração</div></footer>
+<a class="btn-wa flutua" href="https://wa.me/12015864387?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Exemplo." aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>Agendar pelo WhatsApp</a>
+<script>
+(function(){var fl=document.querySelector('.flutua'),alvos=[document.querySelector('.hero .btn-wa'),document.querySelector('.final .btn-wa')],vis=new Set();
+if(!('IntersectionObserver' in window)){fl.classList.add('on');return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});var on=vis.size===0&&scrollY>200;fl.classList.toggle('on',on);fl.setAttribute('aria-hidden',on?'false':'true');fl.tabIndex=on?0:-1});
+alvos.forEach(function(a){a&&io.observe(a)});addEventListener('scroll',function(){var on=vis.size===0&&scrollY>200;fl.classList.toggle('on',on)},{passive:true})})();
+</script>
+</body></html>
