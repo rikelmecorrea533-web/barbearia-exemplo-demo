@@ -100,6 +100,18 @@
   .hero { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
   .pl-glow { opacity: .30 !important; }
   @media (max-width: 819px) { .polpas { height: 620px; min-height: 0; } }
+  /* menos cara de IA: sem tracinhos, sem ondas, letras mais sóbrias */
+  .eyebrow::before, .eyebrow::after, .pl-eye::before, .pl-eye::after { display: none !important; }
+  .eyebrow, .pl-eye { letter-spacing: .14em !important; }
+  body:not(.portrait) .eyebrow, .hero:not(.portrait) .eyebrow { left: calc(190 * var(--u)); }
+  .flavour { letter-spacing: .06em !important; }
+  .buy, .pl-buy, .info .lnk { letter-spacing: .06em !important; }
+  .title, .pl-title, .info h2 { font-family: "Archivo", system-ui, sans-serif !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
+  .info h2 { font-size: 24px !important; }
+  body::before { background:
+      radial-gradient(ellipse 70% 55% at 15% 10%, rgba(120,70,190,.22), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 90% 85%, rgba(150,200,60,.08), transparent 70%),
+      #160d24 !important; }
 </style>
 </head>
 <body>
@@ -216,7 +228,7 @@
     for (const c of coupes) c.style.width = c.style.height = big / COUPE_FILL * u + 'px';
     title.style.fontSize = '100px';
     const tw = title.getBoundingClientRect().width;
-    title.style.fontSize = 100 * (L.titleW * u) / tw + 'px';
+    title.style.fontSize = 100 * (L.titleW * u) / tw * .62 + 'px';
     render(pos);
   }
 
@@ -296,9 +308,9 @@
     g={W:W,H:H,u:u,mob:mob,cx:W/2,cy:mob?H*.42:H/2-70*u};
     rings.style.setProperty('--pu',mob?.7:Math.max(.6,u));
     next.style.left=(g.cx-26)+'px'; next.style.top=(mob?H*.42+175*u:H/2+85*u)+'px';
-    var tt=mob?H*.42+245*u:H/2+155*u; title.style.top=tt+'px'; g.tfs=(mob?Math.min(W*.13,58):Math.max(54,96*u));var cur=title.textContent||'';title.style.fontSize=(g.tfs*Math.min(1,(mob?6:11)/Math.max(1,cur.length)))+'px';
+    var tt=mob?H*.42+245*u:H/2+155*u; title.style.top=tt+'px'; g.tfs=(mob?Math.min(W*.095,40):Math.max(40,62*u));var cur=title.textContent||'';title.style.fontSize=(g.tfs*Math.min(1,(mob?6:11)/Math.max(1,cur.length)))+'px';
     var fs=(mob?Math.min(W*.13,58):Math.max(54,96*u));buy.style.top=(tt+fs*1.15+22)+'px';
-    count.style.fontSize=(mob?56:Math.max(90,180*u))+'px';
+    count.style.display='none';
     if(mob){count.style.right='16px';count.style.top='64px';}else{count.style.right=(30*u+(W-1440*u)/2+20)+'px';count.style.top=(H/2+115*u)+'px';}}
   function slot(k){var a=Math.min(Math.abs(k),4),i=Math.min(Math.floor(a),3),t=a-i,s=k<0?-1:1,A=SL[i],B=SL[i+1];
     function L(p){return A[p]+(B[p]-A[p])*t}return{dx:s*L('dx'),dy:L('dy'),h:L('h'),rz:s*L('rz'),ry:s*L('ry'),a:a};}
