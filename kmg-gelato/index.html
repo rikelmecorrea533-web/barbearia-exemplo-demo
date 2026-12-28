@@ -144,6 +144,10 @@
     background: linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.18) 25%, transparent 45%, transparent 60%, rgba(255,255,255,.18) 80%, rgba(255,255,255,.55) 100%);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
   .flavour { margin-top: -.45em; }
+  .flavour { opacity: 1 !important; transform: none; }
+  .flavour .fl-pill { box-sizing: border-box; transition: width .45s cubic-bezier(.22,1,.36,1), height .45s cubic-bezier(.22,1,.36,1); vertical-align: top; white-space: nowrap; }
+  .flavour .fl-txt { display: block; transition: opacity .17s ease; }
+  .flavour .fl-meas { position: absolute; left: -9999px; top: 0; visibility: hidden; display: inline-block; padding: .5em 1.1em; letter-spacing: .06em; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -228,6 +232,18 @@
   let L = null, pos = 0;
   const loadImg = src => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(i); i.src = src; });
 
+
+  function setPill(name) {
+    let pill = flavourEl.querySelector('.fl-pill');
+    if (!pill) { flavourEl.innerHTML = '<span class="fl-pill"><span class="fl-txt"></span></span><span class="fl-meas" aria-hidden="true"></span>'; pill = flavourEl.querySelector('.fl-pill'); }
+    const txt = pill.querySelector('.fl-txt'), meas = flavourEl.querySelector('.fl-meas');
+    meas.innerHTML = name; const w = meas.offsetWidth, h = meas.offsetHeight;
+    const first = !pill.style.width;
+    pill.style.width = w + 'px'; pill.style.height = h + 'px';
+    if (first) { txt.innerHTML = name; return; }
+    txt.style.opacity = 0;
+    clearTimeout(setPill._t); setPill._t = setTimeout(() => { txt.innerHTML = name; txt.style.opacity = 1; }, 170);
+  }
   function layout() {
     const W = innerWidth, H = hero.clientHeight || innerHeight, portrait = W / H < 0.9;
     document.body.classList.toggle('portrait', portrait);
@@ -290,10 +306,7 @@
     const bg = mix(a.bg, b.bg, t), ink = mix(a.ink, b.ink, t);
     const rs = document.documentElement.style; rs.setProperty('--hglow', bg);
     const showNext = t >= 0.5, f = showNext ? b : a;
-    if (flavourEl.dataset.k !== f.name) { flavourEl.innerHTML = '<span class="fl-pill">' + f.name + '</span>'; flavourEl.dataset.k = f.name; }
-    const v = showNext ? (1 - t) * 2 : t * 2;
-    flavourEl.style.opacity = 1 - v;
-    flavourEl.style.transform = `translateY(${(showNext ? 1 : -1) * v * 8 * u}px)`;
+    if (flavourEl.dataset.k !== f.name) { setPill(f.name); flavourEl.dataset.k = f.name; }
   }
 
   let step = 0, phaseStart = 0, last = 0;
