@@ -61,6 +61,37 @@
   .info p { font-size: 16px; line-height: 1.6; }
   .info .lnk { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 13px; letter-spacing: .18em; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 3px; }
   footer { text-align: center; font-size: 12px; padding: 28px 20px 36px; opacity: .7; color: var(--ink); }
+  .polpas { position: relative; overflow: hidden; padding: 70px 0 0; background: var(--pbg, #3A2A5C); transition: background .7s ease; color: #fff; }
+  .polpas .waves { opacity: .35; }
+  .p-head { position: relative; z-index: 4; text-align: center; padding: 0 20px; }
+  .p-eye { display: inline-flex; align-items: center; gap: 14px; font-weight: 600; font-size: 13px; letter-spacing: .42em; }
+  .p-eye::before, .p-eye::after { content: ""; width: 44px; height: 1.5px; background: currentColor; }
+  .p-sub { margin-top: 14px; font-size: 15px; letter-spacing: .06em; opacity: .85; }
+  .p-big { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); z-index: 1; white-space: nowrap; pointer-events: none;
+    font-family: "Dela Gothic One", sans-serif; font-size: clamp(64px, 15vw, 230px); line-height: 1; color: rgba(255,255,255,.14); transition: opacity .35s ease, transform .5s ease; }
+  .p-big.swap { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  .p-arc { position: relative; z-index: 3; height: 520px; margin-top: 10px; }
+  .pk { position: absolute; left: 50%; bottom: -40px; width: 260px; margin-left: -130px; transform-origin: 50% 1400px; cursor: pointer;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .6s ease, opacity .6s ease; filter: drop-shadow(0 24px 30px rgba(0,0,0,.35)); }
+  .pk img { width: 100%; display: block; animation: bob 4.5s ease-in-out infinite; }
+  .pk.on img { animation-duration: 3.2s; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+  .p-ctl { position: relative; padding: 26px 0 44px; z-index: 5; background: var(--pbg, #3A2A5C); transition: background .7s ease; box-shadow: 0 -18px 30px -10px rgba(0,0,0,.25); display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .p-arrow { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .25s; }
+  .p-arrow:hover { background: rgba(255,255,255,.14); }
+  .p-buy { height: 44px; padding: 0 20px; display: grid; place-items: center; border: 1.5px solid #fff; border-radius: 8px; text-decoration: none; white-space: nowrap;
+    font: 600 12px/1 "Archivo", sans-serif; letter-spacing: .18em; transition: background .25s, color .25s; }
+  .p-buy:hover { background: #fff; color: var(--pbg); }
+  @media (max-width: 700px) {
+    .polpas { padding-top: 56px; }
+    .p-big { top: 140px; }
+    .p-arc { height: 440px; }
+    .pk { width: 190px; margin-left: -95px; transform-origin: 50% 900px; bottom: 50px; }
+    .p-arc { height: 470px; }
+    .p-ctl { gap: 10px; padding: 22px 0 36px; }
+    .p-big { font-size: 13vw; top: 160px; }
+    .p-buy { padding: 0 14px; font-size: 11px; letter-spacing: .14em; }
+  }
 </style>
 </head>
 <body>
@@ -82,6 +113,21 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
   </a>
 </main>
+
+<section class="polpas" id="polpas" aria-label="Polpas KMG">
+  <div class="waves"></div>
+  <div class="p-head">
+    <p class="p-eye">POLPAS DO PARÁ</p>
+    <p class="p-sub">Polpa integral, congelada, pacote de 1 kg</p>
+  </div>
+  <div class="p-big" id="pBig">AÇAÍ</div>
+  <div class="p-arc" id="pArc"></div>
+  <div class="p-ctl">
+    <button class="p-arrow" id="pPrev" aria-label="Sabor anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <a class="p-buy" id="pBuy" target="_blank" rel="noopener" href="#">PEDIR NO WHATSAPP</a>
+    <button class="p-arrow" id="pNext" aria-label="Próximo sabor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
 
 <section class="info" id="onde">
   <div class="info-in">
@@ -222,6 +268,39 @@
     requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
   });
   addEventListener('resize', () => layout());
+})();
+</script>
+
+<script>
+(function(){
+  var P=[['acai','AÇAÍ','#2E1E47'],['cupuacu','CUPUAÇU','#7A4E1E'],['murici','MURICI','#8A5A12'],['bacuri','BACURI','#6E5634'],['caju','CAJU','#9A4A22'],['abacaxi','ABACAXI','#6F7A1E']];
+  var arc=document.getElementById('pArc'), big=document.getElementById('pBig'), sec=document.getElementById('polpas'), buy=document.getElementById('pBuy');
+  var els=P.map(function(p,i){var d=document.createElement('div');d.className='pk';d.innerHTML='<img src="assets/pack-'+p[0]+'.webp?v=1" alt="Polpa de '+p[1].toLowerCase()+' KMG 1 kg" loading="lazy">';d.onclick=function(){go(i);hold();};arc.appendChild(d);return d;});
+  var cur=0, n=P.length, t;
+  function lay(){
+    els.forEach(function(e,i){
+      var d=((i-cur)%n+n)%n; if(d>n/2) d-=n;
+      var a=d*11, s=d===0?1.12:.86, y=d===0?-30:40;
+      e.style.transform='rotate('+a+'deg) translateY('+y+'px) scale('+s+')';
+      e.style.zIndex=10-Math.abs(d); e.style.opacity=Math.abs(d)>2?0:1;
+      e.classList.toggle('on',d===0);
+    });
+  }
+  function go(i){
+    cur=(i+n)%n; var p=P[cur];
+    sec.style.setProperty('--pbg',p[2]);
+    big.classList.add('swap'); setTimeout(function(){big.textContent=p[1];big.classList.remove('swap');},300);
+    buy.textContent='PEDIR '+p[1];
+    buy.href='https://wa.me/5511930594260?text='+encodeURIComponent('Olá! Vi o site da KMG e quero a polpa de '+p[1].toLowerCase()+' (1 kg).');
+    lay();
+  }
+  function auto(){clearInterval(t);t=setInterval(function(){go(cur+1);},3800);}
+  function hold(){clearInterval(t);setTimeout(auto,8000);}
+  document.getElementById('pPrev').onclick=function(){go(cur-1);hold();};
+  document.getElementById('pNext').onclick=function(){go(cur+1);hold();};
+  var sx=null; arc.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  arc.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));hold();}sx=null;});
+  go(0); auto();
 })();
 </script>
 </body>
