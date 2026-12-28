@@ -212,7 +212,7 @@
     requestAnimationFrame(tick);
   }
 
-  Promise.all([...FLAVOURS.map(f => loadImg(`assets/${f.img}.webp?v=4`)), loadImg(RING), document.fonts.ready]).then(imgs => {
+  Promise.all([...FLAVOURS.map(f => loadImg(`assets/${f.img}.webp?v=5`)), loadImg(RING), document.fonts.ready]).then(imgs => {
     FLAVOURS.forEach((f, i) => {
       const sh = document.createElement('div'); sh.className = 'coupe-shadow'; stage.appendChild(sh); shadows.push(sh);
       const im = imgs[i]; im.className = 'coupe'; im.alt = f.name.replace('<br>', ' '); im.draggable = false; stage.appendChild(im); coupes.push(im);
