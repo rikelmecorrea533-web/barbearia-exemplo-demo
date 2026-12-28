@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KMG Polpas · Sabores do Pará em Bragança Paulista</title>
+<meta name="description" content="KMG Polpas: açaí, cupuaçu, bacuri, taperebá, tacacá, camarão e caranguejo. Av. Imigrantes, 3.700, Bragança Paulista.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --u: 1px; --bg: #9C8FD0; --ink: #2E1F45; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: "Archivo", system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; opacity: 0; transition: opacity .6s ease; }
+  .hero.ready { opacity: 1; }
+  .waves { position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(30,20,50,0.14)' stroke-width='1.1'/%3E%3C/svg%3E");
+    background-size: calc(120 * var(--u)) calc(28 * var(--u)); }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(20,10,40,.20) 100%); }
+  .stage { position: absolute; left: 50%; top: 50%; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); transform: translate(-50%, -50%); }
+  .ring-shadow, .ring, .coupe, .coupe-shadow { position: absolute; left: 0; top: 0; will-change: transform; }
+  .ring-shadow { border-radius: 50%; }
+  .ring { border-radius: 50%; background-repeat: no-repeat; }
+  .coupe { display: block; }
+  .coupe-shadow { border-radius: 50%; background: radial-gradient(circle, rgba(25,12,45,.28) 0%, rgba(25,12,45,.12) 48%, transparent 70%); }
+  .nav-btn { position: absolute; top: calc(26 * var(--u)); width: calc(56 * var(--u)); height: calc(56 * var(--u));
+    border: 1px solid rgba(255,255,255,.55); border-radius: calc(14 * var(--u));
+    display: grid; place-items: center; background: transparent; color: #fff; cursor: pointer; z-index: 20; text-decoration: none; transition: background .25s ease; }
+  .nav-btn:hover { background: rgba(255,255,255,.14); }
+  .nav-btn svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+  .nav-menu { left: calc(40 * var(--u)); }
+  .nav-cart { right: calc(40 * var(--u)); }
+  .eyebrow { position: absolute; left: calc(158 * var(--u)); top: calc(455 * var(--u)); z-index: 6; display: flex; align-items: center; gap: calc(18 * var(--u));
+    font-weight: 600; font-size: max(9px, calc(15 * var(--u))); letter-spacing: .42em; color: var(--ink); white-space: nowrap; }
+  .eyebrow::before, .eyebrow::after { content: ""; width: calc(64 * var(--u)); height: 1.5px; background: currentColor; }
+  .eyebrow::after { margin-left: calc(-6 * var(--u)); }
+  .flavour { position: absolute; left: calc(190 * var(--u)); top: calc(497 * var(--u)); z-index: 6;
+    font-weight: 700; font-size: max(11px, calc(21 * var(--u))); line-height: 1.28; letter-spacing: .2em; color: var(--ink); will-change: transform, opacity; }
+  .buy { position: absolute; left: calc(190 * var(--u)); top: calc(572 * var(--u)); z-index: 6; display: grid; place-items: center;
+    height: calc(48 * var(--u)); padding: 0 calc(22 * var(--u));
+    border: 1.5px solid var(--ink); border-radius: calc(8 * var(--u)); color: var(--ink); text-decoration: none; white-space: nowrap;
+    font: 600 max(9px, calc(13 * var(--u))) / 1 "Archivo", sans-serif; letter-spacing: .2em; transition: background .25s ease, color .25s ease; }
+  .buy:hover { background: var(--ink); color: var(--bg); }
+  .title { position: absolute; left: calc(190 * var(--u)); top: calc(632 * var(--u)); z-index: 3;
+    font-family: "Dela Gothic One", "Archivo", sans-serif; font-weight: 400; line-height: 1; white-space: nowrap; color: var(--ink); letter-spacing: -.01em; }
+  .portrait .stage { width: calc(390 * var(--u)); height: calc(var(--hs) * var(--u)); }
+  .portrait .nav-btn { top: calc(18 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: calc(12 * var(--u)); }
+  .portrait .nav-btn svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  .portrait .nav-menu { left: calc(18 * var(--u)); }
+  .portrait .nav-cart { right: calc(18 * var(--u)); }
+  .portrait .eyebrow { left: 50%; transform: translateX(-50%); top: calc(var(--copy-top) * var(--u)); font-size: calc(12 * var(--u)); gap: calc(12 * var(--u)); }
+  .portrait .eyebrow::before, .portrait .eyebrow::after { width: calc(34 * var(--u)); }
+  .portrait .flavour { left: 0; right: 0; text-align: center; top: calc((var(--copy-top) + 30) * var(--u)); font-size: calc(17 * var(--u)); }
+  .portrait .buy { left: 50%; transform: translateX(-50%); top: calc((var(--copy-top) + 92) * var(--u)); height: calc(44 * var(--u)); font-size: calc(12 * var(--u)); }
+  .portrait .title { left: 50%; transform: translateX(-50%); top: calc(var(--title-top) * var(--u)); }
+
+  .info { position: relative; padding: 72px 24px 40px; color: var(--ink); }
+  .info-in { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; }
+  .info h2 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 28px; line-height: 1.1; margin-bottom: 14px; }
+  .info p { font-size: 16px; line-height: 1.6; }
+  .info .lnk { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 13px; letter-spacing: .18em; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 3px; }
+  footer { text-align: center; font-size: 12px; padding: 28px 20px 36px; opacity: .7; color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="hero" id="hero" aria-label="KMG Polpas">
+  <div class="waves"></div>
+  <div class="stage" id="stage">
+    <div class="ring-shadow" id="ringShadow"></div>
+    <div class="ring" id="ring"></div>
+    <h1 class="title" id="title">KMG POLPAS</h1>
+    <div class="eyebrow">SABORES DO PARÁ</div>
+    <p class="flavour" id="flavour">POLPA DE<br>AÇAÍ</p>
+    <a class="buy" id="buy" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">PEDIR NO WHATSAPP</a>
+  </div>
+  <div class="vignette"></div>
+  <a class="nav-btn nav-menu" href="#onde" aria-label="Onde estamos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </a>
+  <a class="nav-btn nav-cart" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+  </a>
+</main>
+
+<section class="info" id="onde">
+  <div class="info-in">
+    <div>
+      <h2>Onde estamos</h2>
+      <p>Av. Imigrantes, 3.700 – Matadouro<br>Bragança Paulista – SP</p>
+      <a class="lnk" href="https://www.google.com/maps/search/?api=1&query=Av.%20Imigrantes%2C%203700%20-%20Matadouro%2C%20Bragan%C3%A7a%20Paulista%20-%20SP" target="_blank" rel="noopener">VER NO MAPA</a>
+    </div>
+    <div>
+      <h2>Horário</h2>
+      <p>[a confirmar]</p>
+    </div>
+    <div>
+      <h2>Fale com a gente</h2>
+      <p>Pedidos pelo WhatsApp e novidades no Instagram @kmgpolpas.oficial</p>
+      <a class="lnk" href="https://instagram.com/kmgpolpas.oficial" target="_blank" rel="noopener">INSTAGRAM</a>
+    </div>
+  </div>
+</section>
+<footer>KMG Polpas · Bragança Paulista – SP · Animação inspirada no modelo Gelato Lab (MotionSites)</footer>
+
+<script>
+(() => {
+  const RING = 'assets/ring.jpg';
+  const RING_C = { x: 512, y: 515, ro: 445, ri: 259 };
+  const BAND = (RING_C.ro + RING_C.ri) / 2 / RING_C.ro;
+  const FLAVOURS = [
+    { img: 'acai',       name: 'POLPA DE<br>AÇAÍ',       bg: '#9C8FD0', ink: '#2E1F45' },
+    { img: 'cupuacu',    name: 'POLPA DE<br>CUPUAÇU',    bg: '#E6D3B0', ink: '#4A3520' },
+    { img: 'bacuri',     name: 'POLPA DE<br>BACURI',     bg: '#C9DDBB', ink: '#2C4223' },
+    { img: 'tapereba',   name: 'POLPA DE<br>TAPEREBÁ',   bg: '#F1BE55', ink: '#4A2C06' },
+    { img: 'tacaca',     name: 'TACACÁ<br>DO PARÁ',      bg: '#A8C68A', ink: '#1E3314' },
+    { img: 'camarao',    name: 'CAMARÃO',                bg: '#F2B09C', ink: '#58200F' },
+    { img: 'caranguejo', name: 'CARANGUEJO',             bg: '#8DC0D3', ink: '#143846' },
+  ];
+  const N = FLAVOURS.length, STEP = 360 / N;
+  const COUPE_FILL = 0.99;
+  const HOLD = 1400, TURN = 550;
+  const bez = (x1, y1, x2, y2) => t => {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    let x = t; for (let i = 0; i < 8; i++) { const f = ((ax * x + bx) * x + cx) * x - t, d = (3 * ax * x + 2 * bx) * x + cx; if (Math.abs(f) < 1e-5 || !d) break; x -= f / d; }
+    return ((ay * x + by) * x + cy) * x;
+  };
+  const ease = bez(0.42, 0, 0.58, 1);
+  const hero = document.getElementById('hero'), stage = document.getElementById('stage');
+  const ring = document.getElementById('ring'), ringShadow = document.getElementById('ringShadow');
+  const title = document.getElementById('title'), flavourEl = document.getElementById('flavour');
+  const coupes = [], shadows = [];
+  let L = null, pos = 0;
+  const loadImg = src => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(i); i.src = src; });
+
+  function layout() {
+    const W = innerWidth, H = hero.clientHeight || innerHeight, portrait = W / H < 0.9;
+    document.body.classList.toggle('portrait', portrait);
+    let u, sw, sh, R, big, small, bowlY, copyTop = 0, titleTop = 0, titleW;
+    if (!portrait) {
+      u = H < 560 ? Math.min(W / 1440, H / 770) : Math.min(W / 1440, H / 900); sw = 1440; sh = 900;
+      R = 430; big = 460; small = 262; bowlY = 418; titleW = 1062;
+    } else {
+      u = Math.min(W / 390, H / 760); sw = 390; sh = H / u;
+      big = 250; small = 140; R = 218; titleW = 340;
+      const stackH = big + 22 + 138 + 20 + 50, top = 82, avail = sh - 40 - top;
+      bowlY = top + Math.max(0, (avail - stackH) * 0.7) + big / 2;
+      copyTop = bowlY + big / 2 + 22;
+      titleTop = copyTop + 158;
+    }
+    const r = document.documentElement.style;
+    r.setProperty('--u', u + 'px'); r.setProperty('--hs', sh); r.setProperty('--copy-top', copyTop); r.setProperty('--title-top', titleTop);
+    L = { u, sw, sh, R, big, small, cx: sw / 2, cy: bowlY - R, portrait, titleW };
+    const D = 2 * R / BAND, k = D / (2 * RING_C.ro);
+    for (const el of [ring, ringShadow]) el.style.width = el.style.height = D * u + 'px';
+    ring.style.backgroundImage = `url("${RING}")`;
+    ring.style.backgroundSize = 1024 * k * u + 'px';
+    ring.style.backgroundPosition = `${(D / 2 - RING_C.x * k) * u}px ${(D / 2 - RING_C.y * k) * u}px`;
+    const ri = D / 2 * RING_C.ri / RING_C.ro * u, ro = D / 2 * u;
+    const mask = `radial-gradient(circle closest-side, transparent ${ri - 1}px, #000 ${ri + .5}px, #000 ${ro - 1.5}px, transparent ${ro}px)`;
+    ring.style.webkitMaskImage = ring.style.maskImage = mask;
+    ringShadow.style.background = `radial-gradient(circle closest-side, transparent ${ri - 10 * u}px, rgba(25,12,45,.16) ${ri + 6 * u}px, rgba(25,12,45,.16) ${ro - 4 * u}px, transparent ${ro + 14 * u}px)`;
+    L.D = D;
+    for (const s of shadows) s.style.width = s.style.height = big * 1.12 * u + 'px';
+    for (const c of coupes) c.style.width = c.style.height = big / COUPE_FILL * u + 'px';
+    title.style.fontSize = '100px';
+    const tw = title.getBoundingClientRect().width;
+    title.style.fontSize = 100 * (L.titleW * u) / tw + 'px';
+    render(pos);
+  }
+
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+
+  function render(p) {
+    if (!L || !coupes.length) return;
+    const { u, R, big, small, cx, cy, D } = L;
+    ring.style.transform = `translate(${(cx - D / 2) * u}px, ${(cy - D / 2) * u}px) rotate(${p * STEP}deg)`;
+    ringShadow.style.transform = `translate(${(cx - D / 2) * u}px, ${(cy - D / 2 + 10) * u}px)`;
+    for (let i = 0; i < N; i++) {
+      let diff = ((i - p) % N + N) % N; if (diff >= N / 2) diff -= N;
+      const ang = (90 - diff * STEP) * Math.PI / 180, ad = Math.abs(diff);
+      const s = ad <= 1 ? 1 + (small / big - 1) * ad : small / big - (ad - 1) * 0.07;
+      const x = cx + R * Math.cos(ang), y = cy + R * Math.sin(ang);
+      const z = Math.round(100 - ad * 20);
+      const c = coupes[i], sh = shadows[i], cb = big / COUPE_FILL, ss = big * 1.12;
+      c.style.transform = `translate(${(x - cb / 2) * u}px, ${(y - cb / 2) * u}px) scale(${s}) rotate(${(p - i) * STEP}deg)`;
+      c.style.zIndex = 4 + z;
+      sh.style.transform = `translate(${(x - ss / 2) * u}px, ${(y - ss / 2 + big * 0.05 * s) * u}px) scale(${s})`;
+      sh.style.zIndex = 3 + z;
+    }
+    const k = Math.floor(p) % N, t = p - Math.floor(p), a = FLAVOURS[k], b = FLAVOURS[(k + 1) % N];
+    const bg = mix(a.bg, b.bg, t), ink = mix(a.ink, b.ink, t);
+    document.body.style.background = bg;
+    const rs = document.documentElement.style; rs.setProperty('--bg', bg); rs.setProperty('--ink', ink);
+    const showNext = t >= 0.5, f = showNext ? b : a;
+    if (flavourEl.dataset.k !== f.name) { flavourEl.innerHTML = f.name; flavourEl.dataset.k = f.name; }
+    const v = showNext ? (1 - t) * 2 : t * 2;
+    flavourEl.style.opacity = 1 - v;
+    flavourEl.style.transform = `translateY(${(showNext ? 1 : -1) * v * 8 * u}px)`;
+  }
+
+  let step = 0, phaseStart = 0, last = 0;
+  function tick(now) {
+    if (!phaseStart) phaseStart = now;
+    if (now - last > 250) phaseStart += now - last - 16;
+    last = now;
+    const e = now - phaseStart;
+    if (e < HOLD) pos = step;
+    else if (e < HOLD + TURN) pos = step + ease((e - HOLD) / TURN);
+    else { step = (step + 1) % N; phaseStart += HOLD + TURN; pos = step; }
+    render(pos);
+    requestAnimationFrame(tick);
+  }
+
+  Promise.all([...FLAVOURS.map(f => loadImg(`assets/${f.img}.webp`)), loadImg(RING), document.fonts.ready]).then(imgs => {
+    FLAVOURS.forEach((f, i) => {
+      const sh = document.createElement('div'); sh.className = 'coupe-shadow'; stage.appendChild(sh); shadows.push(sh);
+      const im = imgs[i]; im.className = 'coupe'; im.alt = f.name.replace('<br>', ' '); im.draggable = false; stage.appendChild(im); coupes.push(im);
+    });
+    layout();
+    hero.classList.add('ready');
+    requestAnimationFrame(t => { last = t; requestAnimationFrame(tick); });
+  });
+  addEventListener('resize', () => layout());
+})();
+</script>
+</body>
+</html>
