@@ -174,6 +174,12 @@
   .scroll-hint svg { width: 18px; height: 18px; animation: hint 1.8s ease-in-out infinite; }
   @keyframes hint { 0%,100% { transform: translateY(0); opacity: .7; } 50% { transform: translateY(5px); opacity: 1; } }
   html { scroll-behavior: smooth; }
+  .pl-nav { position: absolute; z-index: 9; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; overflow: hidden;
+    background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.5), 0 6px 16px rgba(0,0,0,.25); }
+  .pl-nav svg { width: 15px; height: 15px; }
+  .pl-prev { left: 12px; } .pl-nxt { right: 12px; }
+  @media (min-width: 820px) { .pl-prev { left: calc(50% - 470px); } .pl-nxt { right: calc(50% - 470px); } }
 </style>
 </head>
 <body>
@@ -206,6 +212,7 @@
   <div class="pl-stage" id="plStage"></div>
   <div class="pl-count" id="plCount" aria-hidden="true">01</div>
   <button class="pl-next" id="plNext" type="button" aria-label="Próximo sabor"><svg viewBox="0 0 16 16"><path d="M2.5 8h10.5M8.6 3.4 13.2 8l-4.6 4.6" fill="none" stroke="#1c1a1f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="pl-nav pl-prev" id="plPrev" type="button" aria-label="Sabor anterior"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="pl-nav pl-nxt" id="plNxt" type="button" aria-label="Próximo sabor"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <h2 class="pl-title" id="plTitle" aria-live="polite"></h2>
   <a class="pl-buy" id="plBuy" target="_blank" rel="noopener" href="#">PEDIR NO WHATSAPP</a>
 </section>
@@ -381,8 +388,9 @@
     g={W:W,H:H,u:u,mob:mob,cx:W/2,cy:mob?H*.34:H/2-70*u};
     rings.style.setProperty('--pu',mob?.7:Math.max(.6,u));
     var pb=g.cy+430*u*(mob?.72:.66)/2+(mob?14:18), nb=mob?42:48;
-    next.style.width=next.style.height=nb+'px'; next.style.left=(g.cx-nb/2)+'px'; next.style.top=pb+'px';
-    var tt=pb+nb+(mob?14:18); title.style.top=tt+'px'; g.tfs=(mob?Math.min(W*.095,40):Math.max(40,62*u));var cur=title.textContent||'';title.style.fontSize=(g.tfs*Math.min(1,(mob?6:11)/Math.max(1,cur.length)))+'px';
+    next.style.display='none';
+    var nv=document.querySelectorAll('.pl-nav'); for(var q=0;q<nv.length;q++){nv[q].style.top=(g.cy-18)+'px';}
+    var tt=pb+(mob?6:10); title.style.top=tt+'px'; g.tfs=(mob?Math.min(W*.095,40):Math.max(40,62*u));var cur=title.textContent||'';title.style.fontSize=(g.tfs*Math.min(1,(mob?6:11)/Math.max(1,cur.length)))+'px';
     buy.style.top=(tt+g.tfs*1.25+(mob?16:22))+'px';
     count.style.display='none';
     if(mob){count.style.right='16px';count.style.top='64px';}else{count.style.right=(30*u+(W-1440*u)/2+20)+'px';count.style.top=(H/2+115*u)+'px';}}
@@ -417,7 +425,7 @@
       count.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});setTimeout(function(){count.textContent=('0'+(f+1)).slice(-2);count.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,fill:'forwards'});},240);},80);}
   function go(to,dur){var from=pos;var pf=mod(Math.round(target),n);target=to;var f=mod(to,n);
     if(f!==pf)onF(f,to>from?1:-1);dur=dur==null?950+Math.max(0,Math.abs(Math.round(to-from))-1)*200:dur;tw={from:from,to:to,st:performance.now(),d:dur};}
-  next.addEventListener('click',function(){go(target+1);});
+  next.addEventListener('click',function(){go(target+1);});document.getElementById('plPrev').addEventListener('click',function(e){e.stopPropagation();go(target-1);});document.getElementById('plNxt').addEventListener('click',function(e){e.stopPropagation();go(target+1);});
   var drag=null;
   stage.addEventListener('pointerdown',function(e){if(e.button)return;drag={id:e.pointerId,x0:e.clientX,p0:pos,mv:false,lx:e.clientX,lt:performance.now(),v:0};});
   addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x0;
