@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KMG Polpas · Sabores do Pará em Bragança Paulista</title>
-<meta name="description" content="KMG Polpas: açaí grosso, tucupi, maniçoba, tacacá, camarão e caranguejo. Av. Imigrantes, 3.700, Bragança Paulista.">
+<meta name="description" content="KMG Polpas: açaí grosso, farinha do Pará, maniçoba, tacacá, camarão e caranguejo. Av. Imigrantes, 3.700, Bragança Paulista.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root { --u: 1px; --bg: #9C8FD0; --ink: #2E1F45; }
@@ -110,7 +110,7 @@
   const BAND = (RING_C.ro + RING_C.ri) / 2 / RING_C.ro;
   const FLAVOURS = [
     { img: 'acai',       name: 'AÇAÍ<br>GROSSO',    bg: '#9C8FD0', ink: '#2E1F45' },
-    { img: 'tucupi',     name: 'TUCUPI',            bg: '#F1BE55', ink: '#4A2C06' },
+    { img: 'farinha',    name: 'FARINHA<br>DO PARÁ',          bg: '#F1BE55', ink: '#4A2C06' },
     { img: 'manicoba',   name: 'MANIÇOBA',          bg: '#D9A47E', ink: '#3D1E0F' },
     { img: 'tacaca',     name: 'TACACÁ',            bg: '#A8C68A', ink: '#1E3314' },
     { img: 'camarao',    name: 'CAMARÃO',           bg: '#F2B09C', ink: '#58200F' },
@@ -212,7 +212,7 @@
     requestAnimationFrame(tick);
   }
 
-  Promise.all([...FLAVOURS.map(f => loadImg(`assets/${f.img}.webp?v=3`)), loadImg(RING), document.fonts.ready]).then(imgs => {
+  Promise.all([...FLAVOURS.map(f => loadImg(`assets/${f.img}.webp?v=4`)), loadImg(RING), document.fonts.ready]).then(imgs => {
     FLAVOURS.forEach((f, i) => {
       const sh = document.createElement('div'); sh.className = 'coupe-shadow'; stage.appendChild(sh); shadows.push(sh);
       const im = imgs[i]; im.className = 'coupe'; im.alt = f.name.replace('<br>', ' '); im.draggable = false; stage.appendChild(im); coupes.push(im);
