@@ -7,7 +7,7 @@
 <meta name="description" content="KMG Polpas: açaí grosso, farinha do Pará, maniçoba, tacacá, camarão e caranguejo. Av. Imigrantes, 3.700, Bragança Paulista.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  :root { --u: 1px; --bg: #9C8FD0; --ink: #2E1F45; }
+  :root { --u: 1px; --bg: #4B3470; --ink: #F3EAF7; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--ink); font-family: "Archivo", system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
@@ -15,7 +15,7 @@
   .hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; opacity: 0; transition: opacity .6s ease; }
   .hero.ready { opacity: 1; }
   .waves { position: absolute; inset: 0; pointer-events: none; opacity: .5;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(30,20,50,0.14)' stroke-width='1.1'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28' viewBox='0 0 120 28'%3E%3Cpath d='M0 14 C 15 4, 30 4, 45 14 S 75 24, 90 14 S 112 6, 120 14' fill='none' stroke='rgba(255,255,255,0.10)' stroke-width='1.1'/%3E%3C/svg%3E");
     background-size: calc(120 * var(--u)) calc(28 * var(--u)); }
   .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(20,10,40,.20) 100%); }
   .stage { position: absolute; left: 50%; top: 50%; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); transform: translate(-50%, -50%); }
@@ -109,12 +109,12 @@
   const RING_C = { x: 512, y: 515, ro: 445, ri: 259 };
   const BAND = (RING_C.ro + RING_C.ri) / 2 / RING_C.ro;
   const FLAVOURS = [
-    { img: 'acai',       name: 'AÇAÍ<br>GROSSO',    bg: '#9C8FD0', ink: '#2E1F45' },
-    { img: 'farinha',    name: 'FARINHA<br>DO PARÁ',          bg: '#F1BE55', ink: '#4A2C06' },
-    { img: 'manicoba',   name: 'MANIÇOBA',          bg: '#D9A47E', ink: '#3D1E0F' },
-    { img: 'tacaca',     name: 'TACACÁ',            bg: '#A8C68A', ink: '#1E3314' },
-    { img: 'camarao',    name: 'CAMARÃO',           bg: '#F2B09C', ink: '#58200F' },
-    { img: 'caranguejo', name: 'CARANGUEJO',        bg: '#8DC0D3', ink: '#143846' },
+    { img: 'acai',       name: 'AÇAÍ<br>GROSSO',    bg: '#4B3470', ink: '#F3EAF7' },
+    { img: 'farinha',    name: 'FARINHA<br>DO PARÁ',          bg: '#A9761E', ink: '#FFF5E0' },
+    { img: 'manicoba',   name: 'MANIÇOBA',          bg: '#8A5434', ink: '#FBEDE2' },
+    { img: 'tacaca',     name: 'TACACÁ',            bg: '#4F7A3A', ink: '#F1F7E9' },
+    { img: 'camarao',    name: 'CAMARÃO',           bg: '#B05540', ink: '#FFF0EA' },
+    { img: 'caranguejo', name: 'CARANGUEJO',        bg: '#2F6B80', ink: '#EAF6FA' },
   ];
   const N = FLAVOURS.length, STEP = 360 / N;
   const COUPE_FILL = 0.99;
