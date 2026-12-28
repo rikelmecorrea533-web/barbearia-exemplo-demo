@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KMG Polpas · Sabores do Pará em Bragança Paulista</title>
-<meta name="description" content="KMG Polpas: açaí, cupuaçu, bacuri, taperebá, tacacá, camarão e caranguejo. Av. Imigrantes, 3.700, Bragança Paulista.">
+<meta name="description" content="KMG Polpas: açaí grosso, tucupi, maniçoba, tacacá, camarão e caranguejo. Av. Imigrantes, 3.700, Bragança Paulista.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root { --u: 1px; --bg: #9C8FD0; --ink: #2E1F45; }
@@ -71,7 +71,7 @@
     <div class="ring" id="ring"></div>
     <h1 class="title" id="title">KMG POLPAS</h1>
     <div class="eyebrow">SABORES DO PARÁ</div>
-    <p class="flavour" id="flavour">POLPA DE<br>AÇAÍ</p>
+    <p class="flavour" id="flavour">AÇAÍ<br>GROSSO</p>
     <a class="buy" id="buy" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">PEDIR NO WHATSAPP</a>
   </div>
   <div class="vignette"></div>
@@ -109,13 +109,12 @@
   const RING_C = { x: 512, y: 515, ro: 445, ri: 259 };
   const BAND = (RING_C.ro + RING_C.ri) / 2 / RING_C.ro;
   const FLAVOURS = [
-    { img: 'acai',       name: 'POLPA DE<br>AÇAÍ',       bg: '#9C8FD0', ink: '#2E1F45' },
-    { img: 'cupuacu',    name: 'POLPA DE<br>CUPUAÇU',    bg: '#E6D3B0', ink: '#4A3520' },
-    { img: 'bacuri',     name: 'POLPA DE<br>BACURI',     bg: '#C9DDBB', ink: '#2C4223' },
-    { img: 'tapereba',   name: 'POLPA DE<br>TAPEREBÁ',   bg: '#F1BE55', ink: '#4A2C06' },
-    { img: 'tacaca',     name: 'TACACÁ<br>DO PARÁ',      bg: '#A8C68A', ink: '#1E3314' },
-    { img: 'camarao',    name: 'CAMARÃO',                bg: '#F2B09C', ink: '#58200F' },
-    { img: 'caranguejo', name: 'CARANGUEJO',             bg: '#8DC0D3', ink: '#143846' },
+    { img: 'acai',       name: 'AÇAÍ<br>GROSSO',    bg: '#9C8FD0', ink: '#2E1F45' },
+    { img: 'tucupi',     name: 'TUCUPI',            bg: '#F1BE55', ink: '#4A2C06' },
+    { img: 'manicoba',   name: 'MANIÇOBA',          bg: '#D9A47E', ink: '#3D1E0F' },
+    { img: 'tacaca',     name: 'TACACÁ',            bg: '#A8C68A', ink: '#1E3314' },
+    { img: 'camarao',    name: 'CAMARÃO',           bg: '#F2B09C', ink: '#58200F' },
+    { img: 'caranguejo', name: 'CARANGUEJO',        bg: '#8DC0D3', ink: '#143846' },
   ];
   const N = FLAVOURS.length, STEP = 360 / N;
   const COUPE_FILL = 0.99;
