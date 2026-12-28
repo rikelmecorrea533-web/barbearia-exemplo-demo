@@ -279,12 +279,14 @@
 
 <script>
 (function(){
-  var F=[['acai','AÇAÍ','#7a4fc4'],['cupuacu','CUPUAÇU','#c9923a'],['murici','MURICI','#d99a1e'],['bacuri','BACURI','#cdb07a'],['caju','CAJU','#e07a3a'],['abacaxi','ABACAXI','#d6d43a']];
+  var F=[['pack-acai','AÇAÍ','#7a4fc4','1 kg'],['pack-cupuacu','CUPUAÇU','#c9923a','1 kg'],['pack-graviola','GRAVIOLA','#d8cdb0','1 kg'],['pack-murici','MURICI','#d99a1e','1 kg'],['pack-buriti','BURITI','#e0702a','1 kg'],['pack-bacuri','BACURI','#cdb07a','1 kg'],['pack-caju','CAJU','#e07a3a','1 kg'],['pack-abacaxi','ABACAXI','#d6d43a','1 kg'],
+    ['mini-pitaya','PITAYA','#e0308a','100 g'],['mini-caja','CAJÁ','#e8a81e','100 g'],['mini-amora','AMORA','#8a2a5a','100 g'],['mini-detox','DETOX','#4aa03a','100 g'],['mini-abacaxi-hortela','ABACAXI COM HORTELÃ','#c8d060','100 g'],['mini-acerola','ACEROLA','#e8402a','100 g'],['mini-tamarindo','TAMARINDO','#9a6a3a','100 g'],['mini-limao','LIMÃO','#b8d870','100 g'],['mini-uva','UVA','#7a3a9a','100 g']];
+  var eye=document.querySelector('.pl-eye');
   var n=F.length, sec=document.getElementById('polpas'), stage=document.getElementById('plStage'), title=document.getElementById('plTitle'),
       count=document.getElementById('plCount'), next=document.getElementById('plNext'), buy=document.getElementById('plBuy'),
       rev=document.getElementById('plReveal'), rings=document.getElementById('plRings');
   var SL=[{dx:0,dy:0,h:430,rz:0,ry:0},{dx:245,dy:24,h:330,rz:4,ry:16},{dx:452,dy:44,h:312,rz:8,ry:26},{dx:660,dy:80,h:296,rz:12,ry:34},{dx:860,dy:118,h:280,rz:15,ry:40}];
-  var AR=622/720, POOL=11, els=[];
+  var AR=610/720, POOL=11, els=[];
   for(var i=0;i<POOL;i++){var d=document.createElement('div');d.className='pl-pk';d.innerHTML='<img alt="" draggable="false">';stage.appendChild(d);els.push({el:d,img:d.firstChild,f:-1});}
   function mod(a,m){return((a%m)+m)%m}
   function clamp(v,a,b){return Math.min(b==null?1:b,Math.max(a||0,v))}
@@ -294,7 +296,7 @@
     g={W:W,H:H,u:u,mob:mob,cx:W/2,cy:mob?H*.42:H/2-70*u};
     rings.style.setProperty('--pu',mob?.7:Math.max(.6,u));
     next.style.left=(g.cx-26)+'px'; next.style.top=(mob?H*.42+175*u:H/2+85*u)+'px';
-    var tt=mob?H*.42+245*u:H/2+155*u; title.style.top=tt+'px'; title.style.fontSize=(mob?Math.min(W*.13,58):Math.max(54,96*u))+'px';
+    var tt=mob?H*.42+245*u:H/2+155*u; title.style.top=tt+'px'; g.tfs=(mob?Math.min(W*.13,58):Math.max(54,96*u));var cur=title.textContent||'';title.style.fontSize=(g.tfs*Math.min(1,(mob?6:11)/Math.max(1,cur.length)))+'px';
     var fs=(mob?Math.min(W*.13,58):Math.max(54,96*u));buy.style.top=(tt+fs*1.15+22)+'px';
     count.style.fontSize=(mob?56:Math.max(90,180*u))+'px';
     if(mob){count.style.right='16px';count.style.top='64px';}else{count.style.right=(30*u+(W-1440*u)/2+20)+'px';count.style.top=(H/2+115*u)+'px';}}
@@ -303,7 +305,7 @@
   function draw(now){
     var base=Math.floor(pos), used={};
     for(var j=base-5;j<=base+5;j++){var b=els[mod(j,POOL)];used[mod(j,POOL)]=1;var f=mod(j,n);
-      if(b.f!==f){b.f=f;b.img.src='assets/pack-'+F[f][0]+'.webp?v=3';}
+      if(b.f!==f){b.f=f;b.img.src='assets/'+F[f][0]+'.webp?v=5';}
       var s=slot(j-pos),u=g.u,bob=Math.sin(now/4600*Math.PI*2+j*1.37);
       var h=s.h*u*(g.mob?.72:.66), w=h*AR, x=g.cx+s.dx*u*(g.mob?.72:.66), y=g.cy+s.dy*u-(bob*.5+.5)*9*u;
       var op=s.a<=3.3?1:Math.max(0,1-(s.a-3.3)/.6);
@@ -312,8 +314,8 @@
       b.el.style.opacity=op;b.el.style.zIndex=Math.round(100-s.a*10);}
     els.forEach(function(b,i){if(!used[i])b.el.style.opacity=0;});
   }
-  function swapTitle(t,dir){var old=title.querySelector('.w');var w=document.createElement('span');w.className='w';
-    w.innerHTML=t.split('').map(function(c){return'<span class="c">'+c+'</span>'}).join('');
+  function swapTitle(t,dir){title.style.fontSize=(g.tfs*Math.min(1,(g.mob?6:11)/Math.max(1,t.length)))+'px';var old=title.querySelector('.w');var w=document.createElement('span');w.className='w';
+    w.innerHTML=t.split('').map(function(c){return'<span class="c">'+(c===' '?'&nbsp;':c)+'</span>'}).join('');
     title.innerHTML='';title.appendChild(w);
     if(!old)return;[].forEach.call(w.querySelectorAll('.c'),function(c,i){c.animate([{transform:'translateY('+(110*dir)+'%)',opacity:0},{transform:'none',opacity:1}],{duration:620,delay:80+i*22,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});});}
   var rv=null;
@@ -323,7 +325,7 @@
     var m='radial-gradient(circle at '+g.cx+'px '+g.cy+'px, #000 '+Math.max(0,r-f)+'px, transparent '+r+'px)';rev.style.webkitMaskImage=rev.style.maskImage=m;
     if(t>=1){setFlav(rv.c);rev.style.setProperty('--rv','transparent');rev.style.webkitMaskImage=rev.style.maskImage='none';rv=null;}}
   function onF(f,dir,quiet){var p=F[f];
-    buy.textContent='PEDIR '+p[1];buy.href='https://wa.me/5511930594260?text='+encodeURIComponent('Olá! Vi o site da KMG e quero a polpa de '+p[1].toLowerCase()+' (1 kg).');
+    buy.textContent='PEDIR '+p[1];buy.href='https://wa.me/5511930594260?text='+encodeURIComponent('Olá! Vi o site da KMG e quero a polpa de '+p[1].toLowerCase()+' ('+p[3]+').');eye.textContent=p[3]==='1 kg'?'POLPAS DO PARÁ · 1 KG':'POLPINHAS · 100 G';
     if(quiet){setFlav(p[2]);swapTitle(p[1],dir);count.textContent=('0'+(f+1)).slice(-2);return;}
     setTimeout(function(){reveal(p[2]);swapTitle(p[1],dir);
       count.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});setTimeout(function(){count.textContent=('0'+(f+1)).slice(-2);count.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,fill:'forwards'});},240);},80);}
