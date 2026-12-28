@@ -99,7 +99,7 @@
     background: radial-gradient(circle, var(--hglow) 0, transparent 55%); opacity: .55; }
   .hero { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
   .pl-glow { opacity: .30 !important; }
-  @media (max-width: 819px) { .polpas { height: 560px; min-height: 0; } }
+  @media (max-width: 819px) { .polpas { height: 500px; min-height: 0; } }
   /* menos cara de IA: sem tracinhos, sem ondas, letras mais sóbrias */
   .eyebrow::before, .eyebrow::after, .pl-eye::before, .pl-eye::after { display: none !important; }
   .eyebrow, .pl-eye { letter-spacing: .14em !important; }
@@ -380,9 +380,10 @@
   function measure(){var W=sec.clientWidth,H=sec.clientHeight,mob=W<820;var u=mob?Math.min(W/560,H/980):Math.min(W/1440,H/900);
     g={W:W,H:H,u:u,mob:mob,cx:W/2,cy:mob?H*.34:H/2-70*u};
     rings.style.setProperty('--pu',mob?.7:Math.max(.6,u));
-    next.style.left=(g.cx-26)+'px'; next.style.top=(mob?H*.34+175*u:H/2+85*u)+'px';
-    var tt=mob?H*.34+245*u:H/2+155*u; title.style.top=tt+'px'; g.tfs=(mob?Math.min(W*.095,40):Math.max(40,62*u));var cur=title.textContent||'';title.style.fontSize=(g.tfs*Math.min(1,(mob?6:11)/Math.max(1,cur.length)))+'px';
-    var fs=(mob?Math.min(W*.13,58):Math.max(54,96*u));buy.style.top=(tt+fs*1.15+22)+'px';
+    var pb=g.cy+430*u*(mob?.72:.66)/2+(mob?14:18), nb=mob?42:48;
+    next.style.width=next.style.height=nb+'px'; next.style.left=(g.cx-nb/2)+'px'; next.style.top=pb+'px';
+    var tt=pb+nb+(mob?14:18); title.style.top=tt+'px'; g.tfs=(mob?Math.min(W*.095,40):Math.max(40,62*u));var cur=title.textContent||'';title.style.fontSize=(g.tfs*Math.min(1,(mob?6:11)/Math.max(1,cur.length)))+'px';
+    buy.style.top=(tt+g.tfs*1.25+(mob?16:22))+'px';
     count.style.display='none';
     if(mob){count.style.right='16px';count.style.top='64px';}else{count.style.right=(30*u+(W-1440*u)/2+20)+'px';count.style.top=(H/2+115*u)+'px';}}
   function slot(k){var a=Math.min(Math.abs(k),4),i=Math.min(Math.floor(a),3),t=a-i,s=k<0?-1:1,A=SL[i],B=SL[i+1];
