@@ -203,6 +203,31 @@
   .scroll-hint .sh-dot { position: absolute; left: 50%; top: 8px; width: 5px; height: 9px; margin-left: -2.5px; border-radius: 3px; background: #fff; animation: shdot 1.8s ease-in-out infinite; }
   @keyframes shdot { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { transform: translateY(14px); opacity: 0; } }
   .scroll-hint .sh-dot { width: 12px !important; height: 8px !important; margin-left: -6px !important; border-radius: 0 !important; background: none !important; top: 10px !important; overflow: visible; }
+  .ab-veil { position: fixed; inset: 0; z-index: 60; background: rgba(8,4,14,.45); opacity: 0; transition: opacity .45s ease; }
+  .ab-veil.on { opacity: 1; }
+  .about { position: fixed; top: 0; left: 0; bottom: 0; z-index: 61; width: min(430px, 90vw); overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: rgba(26,15,40,.82); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: inset -1px 0 0 rgba(255,255,255,.14), 20px 0 60px rgba(0,0,0,.35); color: #f3eaf7; font-family: Archivo, system-ui, sans-serif;
+    transform: translateX(-104%); transition: transform .55s cubic-bezier(.2,.8,.2,1); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .about.on { transform: none; }
+  .ab-in { padding: 78px 26px 40px; }
+  .ab-close { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: 16px; width: 40px; height: 40px; border-radius: 999px; border: 0; color: #fff;
+    background: rgba(255,255,255,.14); display: grid; place-items: center; cursor: pointer; }
+  .ab-close svg { width: 18px; height: 18px; }
+  .ab-eye { font-size: 12px; font-weight: 600; letter-spacing: .14em; opacity: .7; margin: 30px 0 12px; }
+  .ab-in > .ab-eye:first-child { margin-top: 0; }
+  .ab-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .ab-head img { width: 76px; height: 76px; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+  .ab-head h2 { font-size: 28px; font-weight: 700; margin: 0 0 4px; }
+  .ab-head p { margin: 0; font-size: 13.5px; opacity: .72; line-height: 1.4; }
+  .about p { font-size: 15.5px; line-height: 1.6; margin: 0 0 14px; }
+  .about blockquote { margin: 22px 0 0; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.08); font-size: 16px; line-height: 1.5; font-style: italic; }
+  .ab-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .ab-links a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 11px 16px; border-radius: 999px; background: rgba(255,255,255,.12); }
+  .ab-links a.ab-wa { background: rgba(52,199,89,.78); }
+  body.ab-lock { overflow: hidden; }
+  .about p.ab-eye { font-size: 12px; margin: 32px 0 12px; }
+  .about .ab-in > p.ab-eye:first-child { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -217,7 +242,7 @@
     <a class="buy" id="buy" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">PEDIR NO WHATSAPP</a>
   </div>
   <div class="vignette"></div>
-  <a class="brand" href="#hero" aria-label="KMG Polpas"><img src="assets/logo-icon.webp" alt=""><span>KMG POLPAS</span></a><a class="nav-btn nav-menu" href="#onde" aria-label="Onde estamos">
+  <a class="brand" href="#hero" aria-label="KMG Polpas"><img src="assets/logo-icon.webp" alt=""><span>KMG POLPAS</span></a><a class="nav-btn nav-menu" href="#sobre" aria-label="Abrir menu: quem somos" aria-controls="sobre" aria-expanded="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
   </a>
   <a class="nav-btn nav-cart" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir no WhatsApp">
@@ -392,6 +417,26 @@
 </script>
 
 
+
+<div class="ab-veil" id="abVeil" hidden></div>
+<aside class="about" id="sobre" aria-label="Quem somos" aria-hidden="true">
+  <button class="ab-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="ab-in">
+    <p class="ab-eye">QUEM SOMOS</p>
+    <div class="ab-head"><img src="assets/marta.webp" alt="Marta, fundadora da KMG Polpas" width="160" height="160"><div><h2>Marta</h2><p>Fundadora · de Belém do Pará, Ilha do Marajó</p></div></div>
+    <p>A KMG nasceu da saudade. A Marta cresceu comendo as frutas típicas do Pará e, quando foi morar longe de casa em 2010, não encontrava mais o açaí de verdade que conhecia.</p>
+    <p>Começou trazendo pacotes de Belém na bagagem de conhecidos que vinham do Pará. Com o apoio do marido, a ideia virou negócio e, em 2018, ela abriu a primeira empresa de polpas de açaí.</p>
+    <p>Mesmo depois de uma fase difícil na família, nunca desistiu. Em setembro de 2023 abriu a nova empresa e a loja de polpas integrais, naturais e orgânicas. Hoje a KMG também está em Bragança Paulista.</p>
+    <blockquote>“Venha saborear a polpa natural do açaí do Pará. Viva intensamente, saboreie o nosso açaí.”</blockquote>
+    <p class="ab-eye">ONDE ESTAMOS</p>
+    <p>Av. Imigrantes, 3.700 – Matadouro, Bragança Paulista – SP</p>
+    <div class="ab-links">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Imigrantes%2C%203700%20-%20Matadouro%2C%20Bragan%C3%A7a%20Paulista%20-%20SP" target="_blank" rel="noopener">Ver no mapa</a>
+      <a class="ab-wa" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/kmgpolpas.oficial/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</aside>
 <script>
 (function(){
   var F=[['pack-acai','AÇAÍ','#7a4fc4','1 kg'],['pack-cupuacu','CUPUAÇU','#c9923a','1 kg'],['pack-graviola','GRAVIOLA','#d8cdb0','1 kg'],['pack-murici','MURICI','#d99a1e','1 kg'],['pack-buriti','BURITI','#e0702a','1 kg'],['pack-bacuri','BACURI','#cdb07a','1 kg'],['pack-caju','CAJU','#e07a3a','1 kg'],['pack-abacaxi','ABACAXI','#d6d43a','1 kg'],
@@ -468,5 +513,15 @@
 })();
 </script>
 <a class="wa-float" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
+
+<script>
+(function(){var b=document.querySelector('.nav-menu'),a=document.getElementById('sobre'),v=document.getElementById('abVeil'),c=a.querySelector('.ab-close');
+function op(e){if(e)e.preventDefault();v.hidden=false;requestAnimationFrame(function(){v.classList.add('on');a.classList.add('on');});a.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.body.classList.add('ab-lock');setTimeout(function(){c.focus({preventScroll:true});},300);}
+function cl(){v.classList.remove('on');a.classList.remove('on');a.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');document.body.classList.remove('ab-lock');setTimeout(function(){v.hidden=true;},450);}
+b.addEventListener('click',op);c.addEventListener('click',cl);v.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});
+a.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){setTimeout(cl,200);});});
+var sx=0;a.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});a.addEventListener('touchend',function(e){if(sx-e.changedTouches[0].clientX>70)cl();},{passive:true});
+})();
+</script>
 </body>
 </html>
