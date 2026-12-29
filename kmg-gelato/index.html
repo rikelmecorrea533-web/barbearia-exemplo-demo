@@ -623,5 +623,16 @@ a.querySelectorAll('.ab-back').forEach(function(x){x.addEventListener('click',fu
 a.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){setTimeout(cl,200);});});
 })();
 </script>
+<script>
+(function(){var h=document.querySelector('.scroll-hint'),f=document.getElementById('flavour');if(!h||!f)return;
+function fit(){h.style.top='';h.style.bottom='';h.style.visibility='';
+var fr=f.getBoundingClientRect(),hr=h.getBoundingClientRect(),gap=18;
+if(hr.top<fr.bottom+gap){var par=(h.offsetParent||document.body).getBoundingClientRect();
+var t=fr.bottom+gap-par.top;h.style.top=t+'px';h.style.bottom='auto';
+if(fr.bottom+gap+hr.height>window.innerHeight-8)h.style.visibility='hidden';}}
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,300)});
+if(window.ResizeObserver)new ResizeObserver(fit).observe(f);
+setTimeout(fit,300);setTimeout(fit,1500);fit();})();
+</script>
 </body>
 </html>
