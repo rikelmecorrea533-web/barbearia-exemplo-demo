@@ -262,6 +262,7 @@
   .ab-view[hidden] { display: none !important; }
   .about p.ab-box { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 15px; font-weight: 600; }
   .ab-box svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .info-map { max-width: 520px; margin-top: 20px; }
 </style>
 </head>
 <body>
@@ -305,7 +306,10 @@
       <h2>Onde estamos</h2>
       <p class="ab-box"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Dentro da Rodoviária Nova · Box 15</p>
     <p>Av. Imigrantes, 3.700 – Matadouro<br>Bragança Paulista – SP</p>
-      <a class="lnk" href="https://www.google.com/maps/search/?api=1&query=Av.%20Imigrantes%2C%203700%20-%20Matadouro%2C%20Bragan%C3%A7a%20Paulista%20-%20SP" target="_blank" rel="noopener">VER NO MAPA</a>
+      <a class="ab-map info-map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Imigrantes%2C%203700%20-%20Matadouro%2C%20Bragan%C3%A7a%20Paulista%20-%20SP" target="_blank" rel="noopener" aria-label="Abrir no Google Maps">
+        <iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sAv.+Imigrantes,+3700+-+Matadouro,+Bragan%C3%A7a+Paulista+-+SP!6i16" title="Mapa da KMG Polpas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+        <span class="ab-map-tag"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Abrir no Google Maps</span>
+      </a>
     </div>
     <div>
       <h2>Horário</h2>
