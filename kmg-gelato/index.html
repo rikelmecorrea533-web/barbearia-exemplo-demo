@@ -237,6 +237,29 @@
     padding: 9px 14px 9px 8px; border-radius: 999px; margin-bottom: 26px; cursor: pointer; }
   .ab-in { padding-top: 74px !important; }
   .ab-menu[hidden], .ab-story[hidden] { display: none !important; }
+  .about { width: 100vw !important; box-shadow: none !important; background: rgba(22,13,36,.94) !important; }
+  .ab-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: calc(18px + env(safe-area-inset-top,0px)) 22px 18px; background: linear-gradient(rgba(22,13,36,.96) 70%, rgba(22,13,36,0)); }
+  .ab-logo { display: flex; align-items: center; gap: 10px; }
+  .ab-logo img { width: 34px; height: 34px; object-fit: contain; }
+  .ab-logo b { font: 700 18px Archivo, system-ui, sans-serif; letter-spacing: .02em; }
+  .ab-close { position: static !important; width: 48px !important; height: 48px !important; background: transparent !important; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.85); }
+  .ab-view { padding: 10px 26px 40px; max-width: 640px; }
+  .ab-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 22px 2px; border: 0; border-bottom: 1px solid rgba(255,255,255,.12);
+    background: none; color: #fff; font: 500 25px/1.2 Archivo, system-ui, sans-serif; text-decoration: none; text-align: left; cursor: pointer; }
+  .ab-row .chev, .ab-back svg, .ab-map-tag svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ab-row .chev { opacity: .75; flex: none; }
+  .ab-cta { display: block; margin-top: 30px; padding: 17px 20px; border-radius: 999px; text-align: center; color: #fff; text-decoration: none;
+    font: 600 17px Archivo, system-ui, sans-serif; background: rgba(52,199,89,.78); }
+  .ab-h { font: 700 34px/1.1 Archivo, system-ui, sans-serif; margin: 0 0 22px; }
+  .ab-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+  .ab-head img { width: 72px; height: 72px; border-radius: 999px; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+  .ab-head b { display: block; font-size: 22px; margin-bottom: 3px; }
+  .ab-head span { font-size: 13.5px; opacity: .72; line-height: 1.4; }
+  .ab-map { position: relative; display: block; margin-top: 18px; height: 260px; border-radius: 22px; overflow: hidden; background: #2a1d3a; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+  .ab-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; filter: saturate(.9); }
+  .ab-map-tag { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 999px;
+    background: rgba(22,13,36,.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font: 600 15px Archivo, system-ui, sans-serif; }
+  .ab-view[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -428,31 +451,34 @@
 
 
 <div class="ab-veil" id="abVeil" hidden></div>
-<aside class="about" id="sobre" aria-label="Quem somos" aria-hidden="true">
-  <button class="ab-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <nav class="ab-menu" aria-label="Menu">
-    <p class="ab-eye">MENU</p>
-    <button type="button" class="ab-item" data-go="story"><span>Quem somos</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <a class="ab-item" href="#polpas"><span>Nossas polpas</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
-    <button type="button" class="ab-item" data-go="onde"><span>Onde estamos</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <a class="ab-item" href="https://www.instagram.com/kmgpolpas.oficial/" target="_blank" rel="noopener"><span>Instagram</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="ab-item ab-item-wa" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><span>Pedir no WhatsApp</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+<aside class="about" id="sobre" aria-label="Menu" aria-hidden="true">
+  <div class="ab-top"><span class="ab-logo"><img src="assets/logo-icon.webp" alt=""><b>KMG POLPAS</b></span>
+    <button class="ab-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav class="ab-view ab-menu" data-v="menu" aria-label="Menu">
+    <button type="button" class="ab-row" data-go="story">Quem somos<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <a class="ab-row" href="#polpas">Nossas polpas<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    <button type="button" class="ab-row" data-go="onde">Onde estamos<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <a class="ab-row" href="https://www.instagram.com/kmgpolpas.oficial/" target="_blank" rel="noopener">Instagram<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    <a class="ab-cta" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
   </nav>
-  <div class="ab-in ab-story" hidden>
+  <div class="ab-view ab-story" data-v="story" hidden>
     <button type="button" class="ab-back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Menu</button>
-    <p class="ab-eye">QUEM SOMOS</p>
-    <div class="ab-head"><img src="assets/marta.webp" alt="Marta, fundadora da KMG Polpas" width="160" height="160"><div><h2>Marta</h2><p>Fundadora · de Belém do Pará, Ilha do Marajó</p></div></div>
+    <h2 class="ab-h">Quem somos</h2>
+    <div class="ab-head"><img src="assets/marta.webp" alt="Marta, fundadora da KMG Polpas" width="160" height="160"><div><b>Marta</b><span>Fundadora · de Belém do Pará, Ilha do Marajó</span></div></div>
     <p>A KMG nasceu da saudade. A Marta cresceu comendo as frutas típicas do Pará e, quando foi morar longe de casa em 2010, não encontrava mais o açaí de verdade que conhecia.</p>
     <p>Começou trazendo pacotes de Belém na bagagem de conhecidos que vinham do Pará. Com o apoio do marido, a ideia virou negócio e, em 2018, ela abriu a primeira empresa de polpas de açaí.</p>
     <p>Mesmo depois de uma fase difícil na família, nunca desistiu. Em setembro de 2023 abriu a nova empresa e a loja de polpas integrais, naturais e orgânicas. Hoje a KMG também está em Bragança Paulista.</p>
     <blockquote>“Venha saborear a polpa natural do açaí do Pará. Viva intensamente, saboreie o nosso açaí.”</blockquote>
-    <p class="ab-eye" id="ab-onde">ONDE ESTAMOS</p>
-    <p>Av. Imigrantes, 3.700 – Matadouro, Bragança Paulista – SP</p>
-    <div class="ab-links">
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Imigrantes%2C%203700%20-%20Matadouro%2C%20Bragan%C3%A7a%20Paulista%20-%20SP" target="_blank" rel="noopener">Ver no mapa</a>
-      <a class="ab-wa" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp</a>
-      <a href="https://www.instagram.com/kmgpolpas.oficial/" target="_blank" rel="noopener">Instagram</a>
-    </div>
+  </div>
+  <div class="ab-view ab-onde" data-v="onde" hidden>
+    <button type="button" class="ab-back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Menu</button>
+    <h2 class="ab-h">Onde estamos</h2>
+    <p>Av. Imigrantes, 3.700 – Matadouro<br>Bragança Paulista – SP</p>
+    <a class="ab-map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Imigrantes%2C%203700%20-%20Matadouro%2C%20Bragan%C3%A7a%20Paulista%20-%20SP" target="_blank" rel="noopener" aria-label="Abrir no Google Maps">
+      <iframe data-src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sAv.+Imigrantes,+3700+-+Matadouro,+Bragan%C3%A7a+Paulista+-+SP!6i16" title="Mapa da KMG Polpas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+      <span class="ab-map-tag"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Abrir no Google Maps</span>
+    </a>
+    <a class="ab-cta" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
   </div>
 </aside>
 <script>
@@ -534,17 +560,14 @@
 
 <script>
 (function(){var b=document.querySelector('.nav-menu'),a=document.getElementById('sobre'),v=document.getElementById('abVeil'),c=a.querySelector('.ab-close');
-function op(e){if(e)e.preventDefault();v.hidden=false;requestAnimationFrame(function(){v.classList.add('on');a.classList.add('on');});a.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.body.classList.add('ab-lock');setTimeout(function(){c.focus({preventScroll:true});},300);}
+var vs=a.querySelectorAll('.ab-view');
+function view(w){vs.forEach(function(x){x.hidden=(x.dataset.v!==w);});a.scrollTop=0;if(w==='onde'){var f=a.querySelector('.ab-map iframe');if(f&&!f.src)f.src=f.dataset.src;}}
+function op(e){if(e)e.preventDefault();view('menu');v.hidden=false;requestAnimationFrame(function(){v.classList.add('on');a.classList.add('on');});a.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.body.classList.add('ab-lock');}
 function cl(){v.classList.remove('on');a.classList.remove('on');a.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');document.body.classList.remove('ab-lock');setTimeout(function(){v.hidden=true;},450);}
 b.addEventListener('click',op);c.addEventListener('click',cl);v.addEventListener('click',cl);document.addEventListener('keydown',function(e){if(e.key==='Escape')cl();});
-var mn=a.querySelector('.ab-menu'),st=a.querySelector('.ab-story');
-function view(w,t){mn.hidden=(w!=='menu');st.hidden=(w==='menu');a.scrollTop=0;if(t){var el=document.getElementById(t);if(el)a.scrollTop=el.offsetTop-90;}}
-a.querySelector('[data-go=story]').addEventListener('click',function(){view('story');});
-a.querySelector('[data-go=onde]').addEventListener('click',function(){view('story','ab-onde');});
-a.querySelector('.ab-back').addEventListener('click',function(){view('menu');});
-b.addEventListener('click',function(){view('menu');});
+a.querySelectorAll('[data-go]').forEach(function(x){x.addEventListener('click',function(){view(x.dataset.go);});});
+a.querySelectorAll('.ab-back').forEach(function(x){x.addEventListener('click',function(){view('menu');});});
 a.querySelectorAll('a').forEach(function(l){l.addEventListener('click',function(){setTimeout(cl,200);});});
-var sx=0;a.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});a.addEventListener('touchend',function(e){if(sx-e.changedTouches[0].clientX>70)cl();},{passive:true});
 })();
 </script>
 </body>
