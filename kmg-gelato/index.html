@@ -260,6 +260,8 @@
   .ab-map-tag { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 999px;
     background: rgba(22,13,36,.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; font: 600 15px Archivo, system-ui, sans-serif; }
   .ab-view[hidden] { display: none !important; }
+  .about p.ab-box { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 15px; font-weight: 600; }
+  .ab-box svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 </style>
 </head>
 <body>
@@ -301,7 +303,8 @@
   <div class="info-in">
     <div>
       <h2>Onde estamos</h2>
-      <p>Av. Imigrantes, 3.700 – Matadouro<br>Bragança Paulista – SP</p>
+      <p class="ab-box"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Dentro da Rodoviária Nova · Box 15</p>
+    <p>Av. Imigrantes, 3.700 – Matadouro<br>Bragança Paulista – SP</p>
       <a class="lnk" href="https://www.google.com/maps/search/?api=1&query=Av.%20Imigrantes%2C%203700%20-%20Matadouro%2C%20Bragan%C3%A7a%20Paulista%20-%20SP" target="_blank" rel="noopener">VER NO MAPA</a>
     </div>
     <div>
@@ -464,7 +467,7 @@
   <div class="ab-view ab-story" data-v="story" hidden>
     <button type="button" class="ab-back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Menu</button>
     <h2 class="ab-h">Quem somos</h2>
-    <div class="ab-head"><img src="assets/marta.webp" alt="Marta, fundadora da KMG Polpas" width="160" height="160"><div><b>Marta</b><span>Fundadora · de Belém do Pará, Ilha do Marajó</span></div></div>
+    <div class="ab-head"><img src="assets/marta.webp?v=2" alt="Marta, fundadora da KMG Polpas" width="160" height="160"><div><b>Marta</b><span>Fundadora · de Belém do Pará, Ilha do Marajó</span></div></div>
     <p>A KMG nasceu da saudade. A Marta cresceu comendo as frutas típicas do Pará e, quando foi morar longe de casa em 2010, não encontrava mais o açaí de verdade que conhecia.</p>
     <p>Começou trazendo pacotes de Belém na bagagem de conhecidos que vinham do Pará. Com o apoio do marido, a ideia virou negócio e, em 2018, ela abriu a primeira empresa de polpas de açaí.</p>
     <p>Mesmo depois de uma fase difícil na família, nunca desistiu. Em setembro de 2023 abriu a nova empresa e a loja de polpas integrais, naturais e orgânicas. Hoje a KMG também está em Bragança Paulista.</p>
@@ -473,6 +476,7 @@
   <div class="ab-view ab-onde" data-v="onde" hidden>
     <button type="button" class="ab-back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Menu</button>
     <h2 class="ab-h">Onde estamos</h2>
+    <p class="ab-box"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Dentro da Rodoviária Nova · Box 15</p>
     <p>Av. Imigrantes, 3.700 – Matadouro<br>Bragança Paulista – SP</p>
     <a class="ab-map" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Imigrantes%2C%203700%20-%20Matadouro%2C%20Bragan%C3%A7a%20Paulista%20-%20SP" target="_blank" rel="noopener" aria-label="Abrir no Google Maps">
       <iframe data-src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1sAv.+Imigrantes,+3700+-+Matadouro,+Bragan%C3%A7a+Paulista+-+SP!6i16" title="Mapa da KMG Polpas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
