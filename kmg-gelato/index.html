@@ -263,6 +263,17 @@
   .about p.ab-box { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 15px; font-weight: 600; }
   .ab-box svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .info-map { max-width: 520px; margin-top: 20px; }
+  .soc { display: flex; gap: 14px; margin-top: 16px; }
+  .soc a { width: 52px; height: 52px; border-radius: 999px; display: grid; place-items: center; text-decoration: none;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); transition: transform .2s ease; }
+  .soc a:active { transform: scale(.92); }
+  .soc svg { width: 24px; height: 24px; }
+  .soc-ig { background: linear-gradient(135deg, rgba(254,218,117,.85), rgba(214,41,118,.85) 50%, rgba(79,91,213,.85)); }
+  .soc-tt { background: rgba(0,0,0,.78); }
+  .soc-tt svg { filter: drop-shadow(-1.2px -1px 0 rgba(37,244,238,.9)) drop-shadow(1.2px 1px 0 rgba(254,44,85,.9)); }
+  .soc-fb { background: rgba(24,119,242,.85); }
+  .soc-wa { background: rgba(52,199,89,.82); }
+  .about p.soc-lbl { margin: 30px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 </style>
 </head>
 <body>
@@ -317,8 +328,13 @@
     </div>
     <div>
       <h2>Fale com a gente</h2>
-      <p>Pedidos pelo WhatsApp e novidades no Instagram @kmgpolpas.oficial</p>
-      <a class="lnk" href="https://instagram.com/kmgpolpas.oficial" target="_blank" rel="noopener">INSTAGRAM</a>
+      <p>Pedidos pelo WhatsApp e novidades no Instagram, TikTok e Facebook</p>
+      <div class="soc soc-foot">
+      <a class="soc-ig" href="https://www.instagram.com/kmgpolpas.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg></a>
+      <a class="soc-tt" href="https://www.tiktok.com/@kmgpolpasintegrai" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path fill="#fff" d="M16.6 2.5c.4 2.4 1.9 4 4.4 4.2v3.4c-1.6.1-3.1-.4-4.4-1.3v6.6a6 6 0 1 1-6-6c.3 0 .6 0 1 .1v3.5a2.6 2.6 0 1 0 1.6 2.4V2.5h3.4z"/></svg></a>
+      <a class="soc-fb" href="https://www.facebook.com/share/1EqjVucptU/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="#fff" d="M14 8.2h3V4.4h-3.3c-3 0-4.7 1.9-4.7 4.8v2H6.6v3.7H9V22h3.9v-7.1h3l.5-3.7h-3.5V9.5c0-.9.3-1.3 1.1-1.3z"/></svg></a>
+      <a class="soc-wa" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
+    </div>
     </div>
   </div>
 </section>
@@ -465,8 +481,14 @@
     <button type="button" class="ab-row" data-go="story">Quem somos<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     <a class="ab-row" href="#polpas">Nossas polpas<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
     <button type="button" class="ab-row" data-go="onde">Onde estamos<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <a class="ab-row" href="https://www.instagram.com/kmgpolpas.oficial/" target="_blank" rel="noopener">Instagram<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
-    <a class="ab-cta" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        <a class="ab-cta" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+    <p class="soc-lbl">Siga a KMG</p>
+    <div class="soc soc-menu">
+      <a class="soc-ig" href="https://www.instagram.com/kmgpolpas.oficial/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg></a>
+      <a class="soc-tt" href="https://www.tiktok.com/@kmgpolpasintegrai" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path fill="#fff" d="M16.6 2.5c.4 2.4 1.9 4 4.4 4.2v3.4c-1.6.1-3.1-.4-4.4-1.3v6.6a6 6 0 1 1-6-6c.3 0 .6 0 1 .1v3.5a2.6 2.6 0 1 0 1.6 2.4V2.5h3.4z"/></svg></a>
+      <a class="soc-fb" href="https://www.facebook.com/share/1EqjVucptU/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="#fff" d="M14 8.2h3V4.4h-3.3c-3 0-4.7 1.9-4.7 4.8v2H6.6v3.7H9V22h3.9v-7.1h3l.5-3.7h-3.5V9.5c0-.9.3-1.3 1.1-1.3z"/></svg></a>
+      <a class="soc-wa" href="https://wa.me/5511930594260?text=Ol%C3%A1!%20Vi%20o%20site%20da%20KMG%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></a>
+    </div>
   </nav>
   <div class="ab-view ab-story" data-v="story" hidden>
     <button type="button" class="ab-back"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Menu</button>
