@@ -233,6 +233,23 @@ html.js .reveal.in{opacity:1;transform:none}
   .hero .kicker,.hero .lead,.acts,.stats{opacity:1;animation:none}
   .mq-t{animation:none}
 }
+
+/* hero dividido: foto limpa, texto no fundo escuro */
+.hero{display:block;min-height:0}
+.hero-media{position:relative;inset:auto;aspect-ratio:4/5;max-height:64svh;width:100%;overflow:hidden}
+.hero-media::after{background:linear-gradient(to bottom,rgba(11,10,9,.72) 0%,rgba(11,10,9,0) 22%,rgba(11,10,9,0) 72%,var(--bg) 100%)}
+.hero-in{padding:8px 0 clamp(40px,6vw,84px)}
+@media(min-width:980px){
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:100svh}
+  .hero-media{order:2;aspect-ratio:auto;height:100svh;max-height:none}
+  .hero-media::after{background:linear-gradient(to right,var(--bg) 0%,rgba(11,10,9,0) 24%),linear-gradient(to bottom,rgba(11,10,9,.6) 0%,rgba(11,10,9,0) 18%)}
+  .hero-in{order:1;padding:calc(var(--nav) + 40px) 0 60px;width:auto;margin-left:max(5vw,calc((100vw - 1240px)/2));padding-right:40px}
+}
+.hero .acts .btn{white-space:nowrap}.btn svg{flex:none}
+@media(min-width:980px){.hero .display{font-size:clamp(3.4rem,5.6vw,5.6rem)}}
+.mapa{margin-top:18px;border:1px solid var(--line);overflow:hidden;aspect-ratio:16/10;background:var(--bg2)}
+.mapa iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(.2) contrast(1.05)}
+@media(min-width:900px){.mapa{aspect-ratio:21/9}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head><body>
@@ -246,7 +263,7 @@ html.js .reveal.in{opacity:1;transform:none}
 </header>
 <main>
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-media"><img src="hero-640.webp" srcset="hero-640.webp 640w, hero.webp 1000w" sizes="100vw" alt="Salão da Barbearia Doratiotto com cadeiras pretas, parede verde-menta e balcão amarelo" width="1000" height="1333" fetchpriority="high" decoding="async"></div>
+  <div class="hero-media"><img src="hero-640.webp" srcset="hero-640.webp 640w, hero.webp 1000w" sizes="100vw" alt="Salão da Barbearia Doratiotto com cadeiras pretas, espelhos, parede verde-menta e balcão amarelo" width="1000" height="1250" fetchpriority="high" decoding="async"></div>
   <div class="wrap hero-in">
     <p class="kicker">Barbearia · Bragança Paulista - SP</p>
     <h1 class="display" id="h1"><span class="line"><span>Da barba</span></span><span class="line"><span>ao cabelo,</span></span><span class="line"><span><em>desde 2009.</em></span></span></h1>
@@ -489,6 +506,7 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="info-bloco"><h3>Bom saber</h3><ul class="lista"><li>Salão climatizado e com Wi-Fi.</li><li>Estacionamento na porta, no Supermercado União.</li><li>Acessível para cadeirantes.</li><li>Atende crianças.</li></ul></div>
       </div>
     </div>
+    <div class="mapa reveal"><iframe src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m2!2m1!1sBarbearia+Doratiotto,+Av.+Juscelino+K.+de+Oliveira,+150,+Bragan%C3%A7a+Paulista+-+SP" title="Mapa: Barbearia Doratiotto no Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
 </section>
 
